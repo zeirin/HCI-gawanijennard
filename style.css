@@ -1162,6 +1162,10 @@ html[data-building="glitch"] .sh-bus { border-color: var(--neon-yellow); color: 
 .rz-note h2, .rz-note p { color: var(--ok-text); }
 .rz-note-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface); color: var(--ok-text); }
 @media (max-width: 600px) { .rz-note { flex-direction: column; } }
+.rz-heading { display: flex; align-items: center; gap: 8px; margin: 24px 0 4px; font-size: 1.15rem; }
+.rz-heading svg.lucide { width: 20px; height: 20px; }
+.rz-steps { list-style: none; padding: 0; margin: 0; }
+.rz-step-num { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ok-bg); color: var(--ok-text); font-weight: 800; }
 .prof-dept-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
 .prof-class-row { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px 0; margin: 0 0 12px; }
 .prof-class-row legend { font-weight: 700; padding: 0 4px; }

@@ -1651,12 +1651,28 @@ const MANUAL = [
 // TODO: replace with Rezbin's real app link (Play Store / App Store / website).
 const REZBIN_APP_URL = "https://play.google.com/store/search?q=rezbin&c=apps";
 
+// Content from Rezbin's official posters.
+const REZBIN_STEPS = [
+  { icon: "scan-qr-code", title: "Scan QR code", text: "Use the Rezbin mobile app to scan the QR code on top of the bin." },
+  { icon: "camera", title: "Snap a photo", text: "Take a quick picture of the recyclable after you've emptied it." },
+  { icon: "trash-2", title: "Toss the item", text: "Throw your clean and empty recyclable properly into the designated bin." }
+];
+const REZBIN_ACCEPTED = [
+  { icon: "milk", title: "Plastics", text: "Plastic beverage bottles, container bottles, food containers, plastic utensils and cups, plastic bags and sachets, etc." },
+  { icon: "package", title: "Paper, boxes, cartons", text: "Dry white and colored paper, corrugated cardboard (boxes), folding cartons, milk and juice cartons." },
+  { icon: "cup-soda", title: "Cans", text: "Softdrink cans and food cans." }
+];
+const REZBIN_SEPARATE = [
+  { icon: "apple", title: "Food waste", text: "Leftover rice, vegetables, meat scraps, fruit peels, eggshells, bread, used tea bags, coffee grounds." },
+  { icon: "smartphone", title: "E-waste", text: "Broken phones, laptops, tablets, chargers, earphones, power banks, cables, keyboards, printers." },
+  { icon: "triangle-alert", title: "Hazardous", text: "Batteries (AA, AAA, lithium-ion), fluorescent bulbs, paint and thinners, cleaning chemicals, pesticides." }
+];
+
 function renderRezbinPage() {
-  const placeholder = (title, ic) => `
-    <article class="card">
-      <div class="row"><span class="service-icon">${icon(ic)}</span><h3 style="margin:0">${title}</h3></div>
-      <p class="muted" style="margin:10px 0 0">Information about this will be added soon.</p>
-      <div class="badges" style="margin-top:10px"><span class="badge badge-sample">Placeholder</span></div>
+  const item = (x) => `
+    <article class="card rz-item">
+      <div class="row"><span class="service-icon">${icon(x.icon)}</span><h3 style="margin:0">${x.title}</h3></div>
+      <p class="muted" style="margin:10px 0 0">${x.text}</p>
     </article>`;
   document.getElementById("mainContent").innerHTML = `
     ${renderPageHeader("Rezbin", "Recycle right on campus with the Rezbin app.", `${icon("recycle")} Recycling`)}
@@ -1673,12 +1689,30 @@ function renderRezbinPage() {
         </div>
       </div>
     </section>
-    <div class="grid grid-2" style="margin-top:16px">
-      ${placeholder("About Rezbin", "info")}
-      ${placeholder("How it works", "list-ordered")}
-      ${placeholder("Where to find Rezbin bins", "map-pin")}
-      ${placeholder("Rewards and points", "gift")}
-    </div>`;
+
+    <h2 class="rz-heading">${icon("gift")} Recycle &amp; earn points</h2>
+    <p class="muted" style="margin:0 0 12px">Download the Rezbin app and follow these 3 easy steps. Each item you recycle earns points you can exchange for rewards.</p>
+    <ol class="grid grid-3 rz-steps">
+      ${REZBIN_STEPS.map((s, i) => `
+        <li class="card">
+          <div class="row"><span class="rz-step-num">${i + 1}</span><span class="service-icon">${icon(s.icon)}</span></div>
+          <h3 style="margin:10px 0 4px">${s.title}</h3>
+          <p class="muted" style="margin:0">${s.text}</p>
+        </li>`).join("")}
+    </ol>
+
+    <h2 class="rz-heading">${icon("recycle")} If it's clean, it goes in!</h2>
+    <p class="muted" style="margin:0 0 12px">These go in the Rezbin bin. Make sure they are <strong>clean and empty</strong>.</p>
+    <div class="grid grid-3">${REZBIN_ACCEPTED.map(item).join("")}</div>
+
+    <h2 class="rz-heading">${icon("ban")} Keep these out of the Rezbin bin</h2>
+    <p class="muted" style="margin:0 0 12px">Sort these separately and dispose of them properly.</p>
+    <div class="grid grid-3">${REZBIN_SEPARATE.map(item).join("")}</div>
+
+    <section class="card" style="margin-top:16px">
+      <div class="row"><span class="service-icon">${icon("at-sign")}</span><h3 style="margin:0">Tag us on your journey</h3></div>
+      <p style="margin:10px 0 0">Follow and tag <strong>@rezbin.ph</strong> and use <strong>#rezbinph</strong> <strong>#wastewisely</strong>.</p>
+    </section>`;
 }
 
 function renderManualPage() {
